@@ -13,6 +13,10 @@ const init = async () => {
 
 	channel.sendToQueue(queue, Buffer.from(message));
 	console.log("Pesan berhasil dikirim!", queue);
+
+	setTimeout(() => {
+		connection.close();
+	}, 1000);
 };
 
 init();
